@@ -1,6 +1,5 @@
 use dioxus::prelude::*;
 
-use crate::models::workout::User;
 mod models;
 #[derive(Debug, Clone, Routable, PartialEq)]
 #[rustfmt::skip]
