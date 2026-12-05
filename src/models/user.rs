@@ -9,7 +9,6 @@ struct Public {
     nickname: String,
     bio: String,
     socials: Vec<String>,
-    // workouts also will be public etc
 }
 #[derive(Debug, Clone, PartialEq)]
 struct Private {
@@ -26,4 +25,3 @@ enum Sexuality {
     Male,
     Female,
 }
-
