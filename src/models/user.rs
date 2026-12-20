@@ -1,9 +1,11 @@
-use super::user::*;
-
-use std::collections::{HashMap, HashSet};
+use super::rest::Afterworkout;
+use std::{char, collections::hash_map};
 #[derive(Debug, Clone)]
 pub struct User {
     id: u8,
+    password: String, //hash 256
+
+    //   appleID
     public_inf: Public,
     private_inf: Private,
 }
@@ -11,6 +13,7 @@ pub struct User {
 struct Public {
     nickname: String,
     bio: String,
+    phone_number: String, // +48 like country and then 9 digs as number
     socials: Vec<String>,
 }
 #[derive(Debug, Clone, PartialEq)]
@@ -27,16 +30,23 @@ struct Private {
 
 impl PrivateVerification for Private {
     fn age(&self) -> AgeVerification {
-        if age <= 13 {
-            //cant do it
-        }
+        //rest time needed will be diffrent for ages 5-8,9-13,14-18 etc
     }
-    fn email(&self) -> EmailVerificatin {
-        email = &self.to_String; // huj wie co robic potem to `zrobie`
-    }
+    fn email(&self) -> EmailVerificatin {}
 }
 #[derive(Debug, Clone, Copy, PartialEq)]
 enum Sexuality {
     Male,
     Female,
+}
+//checking the @ in the email,reponses etc
+// either response will be true or false or idk whats after the @
+// -> (Option<String>, Bool)
+fn checking_monkey(word: String) -> String {
+    let words: Vec<char> = word.chars().collect();
+    if words.contains(&'@') {
+        for (k, i) in words.iter().enumerate() {
+        }
+    };
+    return "".to_string();
 }
